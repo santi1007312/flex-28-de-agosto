@@ -11,17 +11,20 @@ body {
     color: #fff;
     padding: 1rem 2rem;
     position: relative;
-    text-align: center;
+    /* flexbox para alinear el logo y la navegacion*/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo-pagina {
     margin: 0;
-    display: inline-block;
 }
 
 .navegacion-principal {
-    display: block;
-    margin-top: 10px;
+     /* Flexbox para alinear los enlaces en una fila */
+    display: flex;
+    gap: 15px; /* Espacio entre los enlaces */
 }
 
 .navegacion-principal a {
@@ -65,9 +68,11 @@ body {
 
 /* Sección de características - USANDO CSS GRID */
 .seccion-caracteristicas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas se envuelvan */
+    justify-content: center; /* Centra las tarjetas horizontalmente */
     gap: 20px;
+    padding: 2rem 0;
     padding: 2rem 0;
 }
 
@@ -89,14 +94,15 @@ body {
 
 
 
-/* Media Queries para hacerlo responsivo */
 @media (max-width: 768px) {
-    .seccion-caracteristicas {
-        grid-template-columns: 1fr;
+    .header-general {
+        flex-direction: column; /* Apila el logo y la navegación */
+        gap: 10px;
     }
 
-    .navegacion-principal a {
-        display: block;
-        margin: 5px 0;
+    .navegacion-principal {
+        flex-direction: column; /* Apila los enlaces en una columna */
+        align-items: center;
+        gap: 5px;
     }
 }
